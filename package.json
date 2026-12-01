@@ -1,0 +1,8 @@
+{
+  "name": "sfgroup_executive",
+  "private": true,
+  "scripts": {
+    "test": "node --test \"sfgroup_executive/public/js/executive/tests/**/*.test.mjs\"",
+    "port-rules": "node dev/port_rules.mjs"
+  }
+}
