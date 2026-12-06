@@ -1,0 +1,30 @@
+{
+ "actions": [],
+ "creation": "2026-12-06 12:00:00.000000",
+ "description": "Where the Executive dashboard reads its figures: the SF Executive gateway, and the read-only service key it was given.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["gateway_url", "service_key", "timeout_s"],
+ "fields": [
+  {"fieldname": "gateway_url", "fieldtype": "Data", "label": "Gateway URL", "options": "URL",
+   "description": "e.g. https://gateway.example.com (no trailing /api)"},
+  {"fieldname": "service_key", "fieldtype": "Password", "label": "Service key", "length": 255,
+   "description": "The key set on the gateway as SERVICE_KEYS (name:key). Paste only the key part. Read-only access; never sent to the browser."},
+  {"default": "110", "fieldname": "timeout_s", "fieldtype": "Int", "label": "Timeout (seconds)",
+   "description": "How long a background read waits for the gateway (10-290). Reads run as background jobs on the long queue, so the site's web request limit does not apply."}
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-21 22:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SFGroup Executive",
+ "name": "SF Executive Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "email": 0, "print": 0, "read": 1, "role": "System Manager", "share": 0, "write": 1}
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

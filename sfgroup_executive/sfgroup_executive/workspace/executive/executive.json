@@ -1,0 +1,41 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"sfx-h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Executive</b></span>\", \"col\": 12}}, {\"id\": \"sfx-s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Executive dashboard\", \"col\": 4}}]",
+ "creation": "2026-12-06 12:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "dashboard",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "Executive",
+ "links": [],
+ "modified": "2026-12-06 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SFGroup Executive",
+ "name": "Executive",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "Executive Dashboard"
+  }
+ ],
+ "sequence_id": 0.5,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "Executive dashboard",
+   "link_to": "executive-dashboard",
+   "type": "Page"
+  }
+ ],
+ "title": "Executive"
+}
