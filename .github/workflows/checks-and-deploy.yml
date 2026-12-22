@@ -59,9 +59,14 @@ jobs:
           PR_TITLE: ${{ github.event.pull_request.title }}
           PR_BODY: ${{ github.event.pull_request.body }}
           BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           printf '%s\n%s\n' "$PR_TITLE" "$PR_BODY" > "$RUNNER_TEMP/pr.txt"
-          if [ -n "$BASE" ]; then git fetch -q --depth=50 origin "$BASE" && git log --format='%an %ae%n%B' "$BASE..HEAD" > "$RUNNER_TEMP/commits.txt" || true; fi
+          # The pull request's own commits (not GitHub's temporary test merge, which carries the opener's name); on main,
+          # the commit just pushed, so a merge made on the website under a personal name is caught too.
+          git fetch -q --depth=50 origin "$HEAD_SHA" ${BASE:+"$BASE"}
+          if [ -n "$BASE" ]; then range="$BASE..$HEAD_SHA"; else range="-1 $HEAD_SHA"; fi
+          git log --format='%an %ae %cn %ce%n%B' $range > "$RUNNER_TEMP/commits.txt"
           python scripts/scan_sensitive.py "$RUNNER_TEMP/pr.txt" "$RUNNER_TEMP/commits.txt"
       - name: Deploy script (against a fake server in a temporary folder)
         run: |
