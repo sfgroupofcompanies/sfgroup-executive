@@ -8,13 +8,22 @@ For whoever installs custom apps on the SF Group Frappe Cloud bench (the same pa
    ```bash
    python -c "import secrets;print(secrets.token_urlsafe(48))"
    ```
-2. The app repo is `sfgroupofcompanies/sf-executive-webapp` (private). Frappe Cloud's GitHub app must have access to it: when adding the app, connect or configure the GitHub installation for the `sfgroupofcompanies` organisation and allow this repo. The app inside the repo is named `sfgroup_executive`.
+2. The app repo is public: `https://github.com/sfgroupofcompanies/sfgroup-executive`, branch `main`. No GitHub access is needed to install it. The app inside the repo is named `sfgroup_executive`.
 
 ## Install (Frappe Cloud)
 
-1. In the Frappe Cloud dashboard, open the bench group that hosts the SF Group site. Under **Apps**, choose **Add App** and pick the `sfgroupofcompanies/sf-executive-webapp` repo (branch `main`).
+1. In the Frappe Cloud dashboard, open the bench group that hosts the SF Group site. Under **Apps**, choose **Add App** and add it from the public URL `https://github.com/sfgroupofcompanies/sfgroup-executive` (branch `main`).
 2. **Deploy** the bench group so the new app is built.
 3. On the SF Group site, under **Apps**, choose **Install App** and pick **SFGroup Executive**. This runs the migration: it creates the role **Executive Dashboard**, the page, the **SF Executive Settings** record and the **Executive** workspace.
+
+## Install (self-hosted bench)
+
+```bash
+bench get-app https://github.com/sfgroupofcompanies/sfgroup-executive --branch main
+bench --site <site> install-app sfgroup_executive
+bench build --app sfgroup_executive
+bench restart
+```
 
 ## After install (System Manager, in ERPNext)
 
