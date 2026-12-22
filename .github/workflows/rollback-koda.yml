@@ -1,0 +1,36 @@
+# Put the previous version of the dashboard back on the Koda TEST site (scripts/deploy_koda.sh rollback).
+# Running it again goes forward to the version that was rolled back. Then revert the bad pull request too, or the next
+# merge deploys it again.
+name: Koda rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "rollback" to put the previous version back on Koda'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  rollback:
+    if: inputs.confirm == 'rollback'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: deploy-koda
+      cancel-in-progress: false
+    steps:
+      - name: Roll back
+        env:
+          HOST: ${{ secrets.KODA_HOST }}
+          SSH_KEY: ${{ secrets.KODA_DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.KODA_KNOWN_HOSTS }}
+        run: |
+          set -o pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes root@"$HOST" rollback < /dev/null | tee rollback.log
+          sed 's/^::error:://' rollback.log | tail -20 >> "$GITHUB_STEP_SUMMARY"

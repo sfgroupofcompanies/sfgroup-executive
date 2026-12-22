@@ -22,4 +22,4 @@ bench --site <site> run-tests --app sfgroup_executive        # role, page, setti
 
 ## Releasing
 
-Install from the `main` branch: it is the released version.
+Install from the `main` branch: it is the released version. Changes go through pull requests whose checks pass; merging also updates the test site. See [DEPLOY.md](DEPLOY.md). This repository is public: never put real figures, names, server addresses or keys in code, tests, commits or pull requests.
